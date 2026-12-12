@@ -69,7 +69,7 @@ function save(){localStorage.setItem('samanvya_dairy_demo',JSON.stringify(state)
 function money(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});}
 function showToast(t){let el=$('#toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2300);}
 function go(page){$$('.content').forEach(x=>x.classList.toggle('active',x.id===page));$$('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('#pageTitle').textContent=titles[page]||'Dairy';window.scrollTo({top:0,behavior:'smooth'});if(page==='reports')updateReports();}
-$('[data-page]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.page);$('#menuPanel').classList.remove('open');}));
+$$('[data-page]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.page);$('#menuPanel').classList.remove('open');}));
 $('#menuButton').onclick=()=>$('#menuPanel').classList.toggle('open');
 $('#toggleCollectionForm').onclick=()=>{$('#collectionFormPanel').hidden=false;$('#toggleCollectionForm').hidden=true;$('#collectionFormPanel').scrollIntoView({behavior:'smooth',block:'start'});};
 $('#closeCollectionForm').onclick=()=>{$('#collectionFormPanel').hidden=true;$('#toggleCollectionForm').hidden=false;};
